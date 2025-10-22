@@ -20,7 +20,7 @@ type Activity struct {
 }
 
 func initDB() (*sql.DB, error) {
-	dns := "user=postgres.nuucplhqixqirrczgmch password=12345678 host=aws-1-ap-south-1.pooler.supabase.com port=6543 dbname=postgres"
+	dns := "user=<user> password=<password> host=<host> port=6543 dbname=postgres"
 	db, err := sql.Open("postgres", dns)
 	if err != nil {
 		return nil, err
@@ -123,5 +123,5 @@ func main() {
 		return c.Status(fiber.StatusOK).JSON(fiber.Map{"status": "success"})
 	})
 
-	app.Listen(":8000")
+	app.Listen("localhost:8081")
 }
